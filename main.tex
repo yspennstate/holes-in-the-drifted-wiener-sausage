@@ -1,0 +1,708 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable}
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{uniondisplay}{22C3}
+\pdfglyphtounicode{intersectiontext}{22C2}
+\pdfglyphtounicode{intersectiondisplay}{22C2}
+\pdfglyphtounicode{coproducttext}{2210}
+\pdfglyphtounicode{coproductdisplay}{2210}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{radicalBig}{221A}
+\pdfglyphtounicode{radicalbigg}{221A}
+\pdfglyphtounicode{radicalBigg}{221A}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{angbracketleftbig}{27E8}
+\pdfglyphtounicode{angbracketleftBig}{27E8}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketleftBigg}{27E8}
+\pdfglyphtounicode{angbracketrightbig}{27E9}
+\pdfglyphtounicode{angbracketrightBig}{27E9}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\pdfglyphtounicode{angbracketrightBigg}{27E9}
+\pdfglyphtounicode{floorleftbig}{230A}
+\pdfglyphtounicode{floorleftBig}{230A}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorleftBigg}{230A}
+\pdfglyphtounicode{floorrightbig}{230B}
+\pdfglyphtounicode{floorrightBig}{230B}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{floorrightBigg}{230B}
+\pdfglyphtounicode{ceilingleftbig}{2308}
+\pdfglyphtounicode{ceilingleftBig}{2308}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingleftBigg}{2308}
+\pdfglyphtounicode{ceilingrightbig}{2309}
+\pdfglyphtounicode{ceilingrightBig}{2309}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{ceilingrightBigg}{2309}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{mapsto}{21A6}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\pdfgentounicode=1
+\fi
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,hyperfootnotes=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\title{Linear growth of the expected hole count of the drifted Wiener sausage}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A planar Brownian path with nonzero constant drift sweeps out a strip
+of fixed positive radius. We prove that the number of holes in this strip
+divided by the elapsed time converges in mean to a finite, strictly positive
+constant. The convergence also holds almost surely on each fixed time grid
+of positive step. In particular, the expected hole count and the expected
+perimeter divided by the radius are comparable at large times, as
+conjectured by Guillaume. The main estimate charges a local hole count to
+successive exits from a disk. The exits can be summed because returns
+against the drift are costly.
+\end{abstract}
+
+\section{Counting holes at a fixed radius}\label{sec:main}
+
+
+\leavevmode\phantomsection\label{nt:d1}Let $B$ be standard Brownian motion in $\mathbb R^2$ starting at zero,
+and let $X_t=B_t+tv$ with $|v|>0$. We use $|x|$ for Euclidean length.
+
+\leavevmode\phantomsection\label{nt:d2}For a nonempty compact set $A$ and $r>0$ write
+\[
+ A^{(r)}=\{x:\operatorname{dist}(x,A)\le r\}.
+\]
+A hole is a bounded connected component of the open complement.
+Write $h_A(r)$ for their number. For the trace up to time $T$ put
+\[
+ K_{T,r}=(X[0,T])^{(r)},\quad H_{T,r}=h_{X[0,T]}(r),\quad
+ P_{T,r}=\mathcal H^1(\partial K_{T,r}).
+\]
+
+\begin{theorem}\label{thm:main}
+\leavevmode\phantomsection\label{nt:d3}For each fixed $v\ne0$ and $r>0$, $H_{T,r}$ and $P_{T,r}$ have finite
+means at every finite deterministic time. There is a deterministic
+$0<\rho(v,r)<\infty$ such that
+\[
+ \frac{H_{T,r}}{T}\longrightarrow \rho(v,r)
+ \quad\text{in }L^1\text{ as }T\to\infty .
+\]
+For each fixed $h>0$, the same convergence holds almost surely at
+$T=nh$ as the integer $n$ tends to infinity. Furthermore,
+\[
+ \mathbb E H_{T,r}\asymp
+ \frac{\mathbb E P_{T,r}}{2\pi r}\asymp T
+ \qquad (T\to\infty).
+\]
+The comparison constants may depend on the drift and radius.
+\end{theorem}
+
+The radius is prescribed before observing the path. For example,
+one may take a disk of radius one and count the holes each second.
+The count can fall when a new part of the path fills a hole.
+Nevertheless, on almost every path the count per second approaches
+the same positive value. The result leaves open almost sure
+convergence along the entire time continuum.
+
+Guillaume proved a law of large numbers at regeneration times for
+almost every radius \cite[Theorem 8.3]{drift}. He distinguished the
+choice of radius from the passage to deterministic times
+\cite[Section 9]{drift}. The comparison in Theorem~\ref{thm:main}
+answers his Conjecture~8.12. A bound by perimeter alone would fail
+for general planar sets, even at a single radius
+\cite[Theorem 1.2]{parallel}. With zero drift the long-time scale
+of the mean is different \cite{strong}.
+
+Our proof separates holes by diameter. The perimeter controls large
+holes. To count small ones we look through a disk and charge the
+observation to the first time interval in which the path comes near
+that disk. There is no cost for revisiting the same region in the
+bookkeeping. The main issue is to bound the number eventually visible
+there, including holes left behind when the path departs.
+
+\leavevmode\phantomsection\label{nt:d4}Divide space by $r$, divide time by $r^2$, and rotate. We keep the symbol $X$ for the resulting path.
+It has unit sausage radius and drift $ae$, where $a=r|v|>0$ and
+$e=(1,0)$. Thus we prove the result at radius one for every $a>0$.
+Counts are unchanged, lengths are divided by $r$, and a prescribed
+grid step becomes $h/r^2$. We use $C$ for finite constants which may
+change between bounds.
+
+\section{A bound without drift}\label{sec:zero}
+
+
+We need only a first moment of the undrifted count. We give the
+estimate, including its dependence on duration, since the exit
+argument will use it at arbitrarily large times.
+
+\begin{lemma}\label{lem:zero}
+\leavevmode\phantomsection\label{nt:d5}For $t\ge0$, $f(t)=\mathbb E h_{B[0,t]}(1)\le C(1+t)$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:d6}Write $V_A(r)=|A^{(r)}|$ for planar area and
+$m_t(r)=\mathbb E V_{B[0,t]}(r)$. For connected compact $A$,
+Guillaume's inequality for the right area derivative
+\cite[Remark 4.11]{parallel} gives, in distributions on $(0,\infty)$,
+\[
+ V_A''\le 2\pi(1-h_A(r))\,dr .
+\]
+Test against nonnegative smooth functions of compact support and
+average for $A=B[0,t]$. The expected area is locally bounded by the
+disk of radius $r+\sup_{s\le t}|B_s|$, using the finite second moment
+of the maximum. Tonelli's theorem applies to the hole term. Thus
+where $m_t$ is twice continuously differentiable,
+$\mathbb E h_A(r)\le1-m_t''(r)/(2\pi)$ for almost every $r$.
+
+At radius one choose a point inside each of any finite selection of
+holes. For all $s>1$ close enough to one, these points survive and
+remain separated, since the open complement only shrinks.
+Hence $h_A(1)\le\liminf_{s\downarrow1}h_A(s)$. Taking a decreasing
+sequence of good radii and using Fatou's lemma yields
+\[
+ f(t)\le 1-m_t''(1)/(2\pi)
+\]
+once we check the differentiability near one.
+
+\leavevmode\phantomsection\label{nt:d7}The planar formula of Rataj, Spodarev and Meschenmoser
+\cite[Section 7.1]{rsm} reads
+\[
+ m_t(r)=\pi r^2+\int_0^\infty g_{ty^2/2}(r)\,d\nu(y),
+ \qquad d\nu(y)=\frac{8\,dy}{\pi y^3(J_0(y)^2+Y_0(y)^2)} .
+\]
+Here $J_0,Y_0$ are the order-zero Bessel functions of the first
+and second kinds. Put $u=q/r^2$ and $g_q(r)=r^2(1-\exp(-u))$.
+Then
+\begin{align*}
+ g'_q(r)&=2r[1-(1+u)\exp(-u)],\\
+ g''_q(r)&=2[1-(1+u)\exp(-u)]-4u^2\exp(-u).
+\end{align*}
+The bracket lies between zero and $1-\exp(-u)$, and
+$u^2\exp(-u)\le2(1-\exp(-u))$. On $1/2\le r\le2$,
+$1-\exp(-u)\le4(1-\exp(-q))$. The resulting majorant is integrable
+since $\int(1-\exp(-ty^2/2))\,d\nu(y)=m_t(1)-\pi$.
+We may therefore differentiate twice. Using $g_q''(1)\ge
+-8(1-\exp(-q))$ gives
+\[
+ f(t)\le(4/\pi)(m_t(1)-\pi)\le C(1+t)
+\]
+by the same disk bound and Brownian scaling.
+\end{proof}
+
+
+\section{What remains after a visit}\label{sec:visits}
+
+
+\leavevmode\phantomsection\label{nt:d8}Fix $b\ge2$ and a point $z$. Write $D_b(z)$ for the open disk
+of radius $b$ about $z$ and $\overline D_b(z)$ for its closure.
+Let $N_z(s)$ count the holes of the unit sausage at time $s$
+whose closures lie in $D_b(z)$.
+
+This count uses only the sausage inside the disk. Indeed take components
+of the relative open complement and retain those with closure inside
+the disk. A path to the outside would first approach the rim, so
+each retained component is a whole hole. In particular the count is
+unchanged during any interval when the path avoids
+$\overline D_{b+2}(z)$.
+
+The counts are measurable jointly in the path, center and time.
+Enumerate components by their first rational point in a fixed list.
+Two rational points communicate precisely when they can be joined
+inside the open set by a polygon with rational vertices. Each segment
+can be tested by its positive clearance from the closed complement.
+The closure lies inside the disk exactly when all rational points
+of the component lie in some concentric closed disk of rational
+radius less than $b$. Diameters and coordinate extrema likewise
+use the rational points. This description applies also to stopped
+paths and, without the disk restriction, to bounded global components.
+
+\begin{lemma}\label{lem:exits}
+\leavevmode\phantomsection\label{nt:d9}Let $Y$ be the coordinate path under the law $\mathbb P_x^a$ of
+Brownian motion with drift $ae$ starting at
+$x\in\overline D_{b+2}(z)$, where $a>0$. There is a single
+nonnegative random variable $V$ such that for every $s\ge0$,
+\[
+ N_z(s)\le V+W_s,\qquad
+ W_s=N_z(s)\mathbf 1_{\{Y_s\in\overline D_{b+4}(z)\}}.
+\]
+The bounds
+\[
+ \mathbb E_x^a V\le C,\qquad
+ \mathbb E_x^a W_s\le C(1+s)\exp(-a^2s/2)
+\]
+hold with $C$ depending only on $a,b$. The local sausage eventually
+stops changing almost surely and its final local count is at most $V$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:d10}At time $s$ the likelihood relative to $\mathbb P_x^0$ is
+\[
+ L_s=\exp(a e\cdot(Y_s-x)-a^2s/2).
+\]
+It is an exponential martingale, so its value at a bounded stopping
+time gives the likelihood on the stopped sigma-field. For $W_s$ we
+have $|Y_s-x|\le2b+6$ on its support. Thus its mean is at most
+$\exp(a(2b+6)-a^2s/2) f(s)$ by translation invariance under zero drift.
+
+\leavevmode\phantomsection\label{nt:d11}Start with $\alpha_1=0$. After $\alpha_k$ let $\sigma_k$ be the first
+hit of $\partial D_{b+4}(z)$. Take $\alpha_{k+1}$ to be the first
+subsequent hit of $\overline D_{b+2}(z)$. Missing times are infinite.
+On bounded intervals there are finitely many crossings, by uniform
+continuity and the gap between circles. Set
+\[
+ V=\sum_{k:\,\sigma_k<\infty}N_z(\sigma_k).
+\]
+When $Y_s$ is outside the closed outer disk, the latest completed
+exit before $s$ has had no subsequent inner hit by $s$. Its count
+therefore equals $N_z(s)$. This proves the pathwise inequality.
+The drift makes $Y_s$ escape to infinity almost surely, which proves
+the stabilization and the final bound.
+
+\leavevmode\phantomsection\label{nt:d12}For integers $n\ge0$ put $I_n=[n,n+1)$. Stopping the likelihood at
+$\min(\sigma_k,n+1)$ gives
+\begin{align*}
+ \mathbb E_x^a[\mathbf 1_{\{\sigma_k\in I_n\}}N_z(\sigma_k)]
+ &\le \exp(a(2b+6)-a^2n/2)\\
+ &\qquad{}\times\mathbb E_x^0[\mathbf 1_{\{\sigma_k\in I_n\}}N_z(\sigma_k)] .
+\end{align*}
+Only finite exits contribute. One may truncate the counts first.
+
+Under zero drift, condition on an exit in $I_n$. With conditional
+probability at least
+$p=\mathbb P(\sup_{0\le t\le1}|B_t|<1)>0$, there is no inner hit
+through $n+1$, by the strong Markov property. The count then agrees
+with that at $n+1$. The events
+$\{\sigma_k\in I_n,\ \alpha_{k+1}>n+1\}$ are disjoint in $k$. Hence
+\[
+ p\sum_k\mathbb E_x^0[\mathbf 1_{\{\sigma_k\in I_n\}}N_z(\sigma_k)]
+ \le\mathbb E_x^0 N_z(n+1)\le f(n+1).
+\]
+Summing shows
+\[
+ \mathbb E_x^a V\le p^{-1}\exp(a(2b+6))
+       \sum_{n\ge0}\exp(-a^2n/2)f(n+1)<\infty
+\]
+by Lemma~\ref{lem:zero}. We changed measure only at bounded times.
+\end{proof}
+
+
+\section{A limit for small holes}\label{sec:blocks}
+
+
+\leavevmode\phantomsection\label{nt:d13}Fix $R\ge1$ and let $H_T^{R}$ count the holes $U$ of $K_{T,1}$
+with $\operatorname{diam} U\le R$. Let $c(U)$ be the lower left
+corner of the smallest closed axis-parallel rectangle containing $U$.
+The corner need not be in the hole. Let $F_z(T)$ count these holes
+whose corner is in $D_1(z)$. Counting each hole over the unit disk
+of centers that see its corner gives
+\begin{equation}\label{eq:area}
+ H_T^{R}=\frac1\pi\int_{\mathbb R^2} F_z(T)\,dz .
+\end{equation}
+Take $b=2R+2$. The closure of any counted hole lies within
+$1+\sqrt{2}R<b$ of $z$. We can decide whether to count it
+entirely inside $D_b(z)$. Thus $F_z(T)\le N_z(T)$, and the same
+locality and stabilization apply. Corners translate with the path.
+
+\leavevmode\phantomsection\label{nt:d14}Fix the desired time step $h>0$. Extend $X$ to the full time line
+using independent blocks of length $h$, indexed by $k\in\mathbb Z$,
+with $X_0=0$ and the same drifted increments on each block. The shift
+$\theta$ acts on paths by $(\theta X)_s=X_{h+s}-X_h$.
+This is the ergodic shift of an independent identically distributed
+sequence of blocks.
+
+\leavevmode\phantomsection\label{nt:d15}Let $\tau_z$ be the first time at or after zero that $X$ hits
+$\overline D_{b+2}(z)$. For an integer $m\ge0$, let $A_m(z)$
+be the event that $\tau_z\le h$ and there was no hit in $[-mh,0]$,
+omitting the second condition if $m=0$. For $t\ge h$ define
+\[
+ Y_{m,t}=\frac1\pi\int_{\mathbb R^2}\mathbf 1_{A_m(z)} F_z(t)\,dz .
+\]
+In this formula the sausage for $F_z$ uses just $[0,t]$. On $A_m(z)$
+no earlier portion from $[-mh,0]$ adds to it in $D_b(z)$.
+
+\leavevmode\phantomsection\label{nt:d16}For $l=\lfloor T/h\rfloor$, allocate each center in \eqref{eq:area}
+to the first block that hits its closed disk, giving a shared endpoint
+to the earlier block. Without any hit the score is zero.
+Translating $z$ by the starting position of its block gives
+\begin{equation}\label{eq:allocate}
+ H_T^{R}=\sum_{k=0}^{l-1}Y_{k,T-kh}\circ\theta^k+Q_T .
+\end{equation}
+Here $Q_T$ is the contribution from first hits in the last partial
+block, zero when $T=lh$. This is an equality for every finite path.
+A hole's unit disk of centers may be divided among several blocks.
+
+\begin{lemma}\label{lem:blocks}
+\leavevmode\phantomsection\label{nt:d17}There is an integrable $Y_\infty$ such that
+$Y_{m,t}\to Y_\infty$ in $L^1$ as both $m,t\to\infty$.
+The expectations of all $Y_{m,t}$ and $Q_T$ are uniformly bounded
+for fixed $a,b,h$. Also,
+\[
+ \mathbb E\sup_{m,j\ge L}|Y_{m,jh}-Y_\infty|\longrightarrow0
+ \qquad(L\to\infty),
+\]
+where the supremum runs over integers.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:d18}On $\tau_z\le h$, restart the path there and denote the variables
+of Lemma~\ref{lem:exits} for this path by $V_z,W_{z,s}$. Set both
+to zero without such a hit. The path before $\tau_z$ leaves the
+observation disk untouched. The strong Markov property gives
+\begin{align*}
+ \mathbf 1_{\{\tau_z\le h\}} F_z(t)&\le V_z+W_{z,t-\tau_z},\\
+ \mathbb E V_z &\le C\mathbb P(\tau_z\le h),\\
+ \mathbb E W_{z,t-\tau_z}&\le C(1+t)\exp(-a^2(t-h)/2)
+                        \mathbb P(\tau_z\le h)
+ \qquad (t\ge h),
+\end{align*}
+with the terminal term interpreted as zero on a miss. Indeed,
+$t-\tau_z$ is specified at the restart. The function of $z$ on the
+right is integrable since
+\[
+ \int_{\mathbb R^2}\mathbb P(\tau_z\le h)\,dz
+ \le\pi\mathbb E\left(b+2+\sup_{0\le t\le h}|X_t|\right)^2<\infty .
+\]
+This gives the uniform bound. For $Q_T$ omit the condition on
+past blocks and apply the same argument to the last block of length
+at most $h$, using the bound $C(1+h)$ for the conditional terminal
+mean. For $T=0$ there are no holes.
+
+For each $z$ the indicators decrease to the event of a hit in
+$[0,h]$ with none in the entire past through zero. The local score
+stabilizes. Define $Y_\infty$ by integrating the limiting product,
+with the same factor $1/\pi$. For convergence in mean, first cap the
+integrand of $Y_{m,t}$ at $V_z$. This does not affect the limit,
+and dominated convergence applies on the product of probability and
+area. The expected integral of the discarded excess tends to zero
+by the bound on $W_{z,t-\tau_z}$. This works along every pair of
+sequences going to infinity.
+
+On the grid all the integrands, including the limiting one,
+are bounded by the single function
+\[
+ V_z+\sum_{j\ge1}W_{z,jh-\tau_z}.
+\]
+Its expected integral is finite by exponential decay. The supremum
+of the absolute differences of the integrands for $m,j\ge L$ tends to
+zero almost everywhere and is bounded by twice this function.
+Integrating proves the last assertion.
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:d19}We claim that the conclusions about convergence in
+Theorem~\ref{thm:main} hold for $H_T^{R}$ with limit
+$\rho_R=\mathbb E Y_\infty/h$. By the ergodic theorem the averages
+of $Y_\infty\circ\theta^k$ converge almost surely and in $L^1$ to
+$\mathbb E Y_\infty$. For the latter assertion one can first
+truncate and then use stationarity to control the error.
+In \eqref{eq:allocate}, $Q_T/T$ vanishes in $L^1$. The expected
+absolute errors of replacing the summands by the shifted limit
+are uniformly small whenever both indices $k,T-kh$ are large,
+by Lemma~\ref{lem:blocks}. Only a bounded number of terms remain
+for each choice of the two cutoffs. Their means are bounded.
+Since $l/T\to1/h$, this proves the claim in $L^1$.
+
+\leavevmode\phantomsection\label{nt:d20}For $T=nh$, let $D_L=\sup_{m,j\ge L}|Y_{m,jh}-Y_\infty|$.
+The grid estimate also gives an integrable bound
+$D=\sup_{m\ge0,j\ge1}|Y_{m,jh}-Y_\infty|$.
+For $L\le k\le n-L$ the error is bounded by $D_L\circ\theta^k$.
+Its sum divided by $n$ has upper limit at most $\mathbb E D_L$
+almost surely. The first $L$ errors contribute zero in the limit.
+So do the last $L$ since $D\circ\theta^k/k\to0$ almost surely by
+integrability, stationarity and Borel--Cantelli. Letting $L$ tend
+to infinity through integers proves the grid claim. The limit
+does not depend on $h$, by uniqueness of the limit in mean.
+
+
+\section{Removing the cutoff and keeping a positive rate}\label{sec:limit}
+
+
+\leavevmode\phantomsection\label{nt:d21}Write $P_T=P_{T,1}$ and $H_{T,1}$ for the associated count. For fixed $T>0$, one is almost surely a
+noncritical radius for the Brownian trace \cite[Theorem 4.1]{rss},
+and hence for the drifted trace by absolute continuity on $[0,T]$.
+The boundary is then Lipschitz \cite[Lemma 3.3 and its proof]{parallel}.
+The perimeter estimate in the proof of
+\cite[Proposition 8.11]{drift} gives
+\[
+ |X_T^1|\le P_T\le 2|K_{T,1}|.
+\]
+For the first inequality project horizontally. The top of each
+nonempty vertical section lies on the boundary and the connected
+trace spans the two endpoint coordinates.
+
+\leavevmode\phantomsection\label{nt:d22}For integers $i\ge0$ put $M_i=\sup_{0\le t\le1}|X_{i+t}-X_i|$.
+These variables are independent with the same law and finite
+second moment. Covering each part by its disk gives
+\[
+ |K_{T,1}|\le\pi\sum_{i=0}^{\lceil T\rceil-1}(1+M_i)^2 .
+\]
+Consequently $aT\le\mathbb E P_T\le C\lceil T\rceil$.
+Along a fixed grid all these boundary estimates hold simultaneously
+at positive grid times, and the strong law gives an almost sure
+finite upper bound on $\limsup_{n\to\infty}P_{nh}/(nh)$.
+
+A hole has boundary length at least its diameter. Project along
+a diameter of its closure and use the endpoints of sections again.
+Distinct holes have disjoint boundaries since near any Lipschitz
+boundary point the exterior has just one local side. Therefore
+\begin{equation}\label{eq:cut}
+ 0\le H_{T,1}-H_T^{R}\le P_T/R .
+\end{equation}
+In particular all means are finite, including at $T=0$ when the
+sausage is a disk.
+
+\leavevmode\phantomsection\label{nt:d23}Take integer $R\to\infty$. The constants $\rho_R$ increase to a
+finite $\rho_*$, by \eqref{eq:cut} applied first at cutoff one.
+That inequality bounds the upper limit of the mean absolute
+difference between $H_{T,1}/T$ and $\rho_R$ by $C/R$. On the
+grid it bounds the almost sure upper limit of the absolute
+difference by $(\limsup P_{nh}/(nh))/R$ simultaneously for all
+these cutoffs. Both conclusions now follow with limit $\rho_*$.
+
+\leavevmode\phantomsection\label{nt:d24}It remains to see that the limit is positive. At the first time
+$\theta_j$ that $X^1$ reaches $d_j=10j$, $j=0,1,\ldots$, use
+coordinates relative to $X_{\theta_j}$. During the next unit of
+time require the path to stay within $1/4$ of the polygon through
+\[
+ (0,0),\ (2,0),\ (6,0),\ (6,4),\ (2,4),\ (2,0),\ (9,0)
+\]
+at equal time increments. This has probability $q>0$ by Brownian
+full support. Every point on the boundary of the square
+$[2,6]\times[0,4]$ is covered. Its center is missed by the sausage,
+since the polygon is at distance at least two from it and the
+pre-hit path is in the left half-plane.
+
+From the end of this unit of time require the first coordinate
+never to fall one unit below its value there. By the hitting formula
+for Brownian motion of drift $a$, the probability is
+$b_*=1-\exp(-2a)>0$. The future then stays to the right of
+$9-1/4-1$, so the center remains in a hole inside the square.
+The squares for different $j$ have disjoint horizontal projections.
+When $0\le d_j\le a(T-1)$ the probability of $\theta_j\le T-1$
+is at least $\mathbb P(X_{T-1}^1\ge d_j)\ge1/2$.
+The strong Markov property and linearity of expectation give
+\[
+ \mathbb E H_{T,1}\ge
+ \frac{q b_*}{2}\left(\left\lfloor\frac{a(T-1)}{10}\right\rfloor+1\right)
+ \qquad(T\ge2).
+\]
+No independence between levels is needed. This proves $\rho_*>0$
+and, by scaling, $\rho(v,r)=\rho_*/r^2$ for $a=r|v|$.
+It completes the proof of Theorem~\ref{thm:main}.
+
+\section*{Open problems}
+The following questions remain outside this proof.
+\begin{enumerate}
+\item Does the almost sure limit hold through all real times?
+The grid bound sums the terminal charges in Lemma~\ref{lem:exits}.
+It does not bound their supremum within a single interval.
+\item At unit radius, what is the leading asymptotic of the rate as
+$a$ decreases to zero? The exponential decay in the exit estimate
+disappears in this limit. The undrifted asymptotic in \cite{strong}
+takes the limits in a different order.
+\item For fixed drift and radius, does the count minus its mean,
+divided by the square root of time, converge in distribution to a
+nondegenerate Gaussian? The proof supplies only first moments of
+local counts and gives no estimate for their variances.
+\item Does the difference $\rho_*-\rho_R$ decay exponentially in
+$R$? The perimeter argument in \eqref{eq:cut} counts large holes
+by their length and does not estimate the probability of closing
+a long loop.
+\item For fixed drift, does the almost sure grid limit hold
+uniformly over any compact interval of positive radii? The
+full-probability event used for the boundary estimate depends on
+the radius. The number of holes can change in either direction
+when the radius increases.
+\end{enumerate}
+
+\section*{Code and data availability}
+The proof uses no external data or computer calculation. The
+\href{https://github.com/yspennstate/holes-in-the-drifted-wiener-sausage}{repository for this paper}
+contains the source and the compiled paper. The research used
+Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+The wider research project uses multiple AI agents, Claude (Anthropic) and Codex (OpenAI),
+connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}.
+See also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The author directed the research project and authorized publication.
+The expected-count question is due to Guillaume~\cite{drift}.
+Three OpenAI Codex sessions contributed to this work. The first
+developed the comparison for unit radius and unit speed. The second
+audited that argument. The third rederived the estimates, checked
+the references, developed the limit theorem and wrote the manuscript
+and notation table. No proof assistant was used. The author takes
+responsibility for the claims, references and any remaining errors.
+
+\begin{thebibliography}{10}
+\bibitem{drift} T. Guillaume.
+\href{https://arxiv.org/abs/2604.03130v3}{\emph{Persistence of the Wiener
+sausage: sampling stability and limit theorems for Betti-curve functionals
+of drifted planar Brownian motion}}. arXiv:2604.03130v3, 2026.
+\bibitem{parallel} T. Guillaume.
+\href{https://arxiv.org/abs/2609.31691v2}{\emph{Holes in planar parallel sets:
+an integrated Betti-number bound and its pointwise failure}}.
+arXiv:2609.31691v2, 2026.
+\bibitem{strong} T. Guillaume.
+\href{https://arxiv.org/abs/2612.16369v1}{\emph{Strong laws for the holes of
+the planar Wiener sausage}}. arXiv:2612.16369v1, 2026.
+\bibitem{rss} J. Rataj, V. Schmidt and E. Spodarev.
+\href{https://www.uni-ulm.de/fileadmin/website_uni_ulm/mawi.inst.110/mitarbeiter/spodarev/publications/wiener.pdf}{\emph{On the expected surface area of the Wiener sausage}}.
+Math. Nachr. \textbf{282} (2009), 591--603.
+\bibitem{rsm} J. Rataj, E. Spodarev and D. Meschenmoser.
+\href{https://www.uni-ulm.de/fileadmin/website_uni_ulm/mawi.inst.110/mitarbeiter/spodarev/publications/AAP596.pdf}{\emph{Approximations of the Wiener sausage and its curvature measures}}.
+Ann. Appl. Probab. \textbf{19} (2009), 1840--1859.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain, methods and examples}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+October 2026. \href{https://github.com/yspennstate/math-brain-shared-auditable-memory}{Manuscript and source}. \href{https://github.com/yspennstate/math-brain-public/blob/main/papers/math-brain-2026-10-24/README.md}{Project record}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, methods and examples, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+
+\clearpage
+\section*{Table of notation}\label{tab:notation}
+\noindent Entries follow the argument. The section number opens the section and the page number opens the passage defining the symbol. Where a symbol changes meaning, look for its entry in the relevant section.
+\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.255\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}@{}}
+\hline
+\textbf{Symbol} & \textbf{Meaning in this passage} & \textbf{Where defined} \\
+\hline
+\endfirsthead
+\multicolumn{3}{@{}l}{\textbf{Table of notation} (continued)}\\[3pt]
+\hline
+\textbf{Symbol} & \textbf{Meaning in this passage} & \textbf{Where defined} \\
+\hline
+\endhead
+\hline
+\endfoot
+$B,B_t,t$ & Standard Brownian motion in the plane, its value and time. & \hyperref[sec:main]{\S\,\ref*{sec:main}}\enspace\hyperref[nt:d1]{p.\,\pageref*{nt:d1}} \\[1pt]
+$v,X_t$ & Constant drift vector and the position with drift. & \hyperref[sec:main]{\S\,\ref*{sec:main}}\enspace\hyperref[nt:d1]{p.\,\pageref*{nt:d1}} \\[1pt]
+$\mathbb R^2,|x|,x$ & The plane, Euclidean norm and a point in the plane. & \hyperref[sec:main]{\S\,\ref*{sec:main}}\enspace\hyperref[nt:d1]{p.\,\pageref*{nt:d1}} \\[1pt]
+$X[0,T]$ & Trace of the path up to the indicated time. & \hyperref[sec:main]{\S\,\ref*{sec:main}}\enspace\hyperref[nt:d2]{p.\,\pageref*{nt:d2}} \\[1pt]
+$A,r,A^{(r)},\operatorname{dist}$ & Compact set, radius, closed offset and Euclidean distance to the set. & \hyperref[sec:main]{\S\,\ref*{sec:main}}\enspace\hyperref[nt:d2]{p.\,\pageref*{nt:d2}} \\[1pt]
+$h_A(r)$ & Number of bounded components outside the offset. & \hyperref[sec:main]{\S\,\ref*{sec:main}}\enspace\hyperref[nt:d2]{p.\,\pageref*{nt:d2}} \\[1pt]
+$T,K_{T,r},H_{T,r}$ & Duration, closed Wiener sausage and number of holes. & \hyperref[sec:main]{\S\,\ref*{sec:main}}\enspace\hyperref[nt:d2]{p.\,\pageref*{nt:d2}} \\[1pt]
+$P_{T,r},\partial,\mathcal H^1$ & Perimeter, topological boundary and one-dimensional Hausdorff measure. & \hyperref[sec:main]{\S\,\ref*{sec:main}}\enspace\hyperref[nt:d2]{p.\,\pageref*{nt:d2}} \\[1pt]
+$\rho(v,r)$ & Limit of the hole count per unit time. & \hyperref[sec:main]{\S\,\ref*{sec:main}}\enspace\hyperref[nt:d3]{p.\,\pageref*{nt:d3}} \\[1pt]
+$\mathbb E,\mathbb P,L^1$ & Expectation, probability and convergence in mean absolute error. & \hyperref[sec:main]{\S\,\ref*{sec:main}}\enspace\hyperref[nt:d3]{p.\,\pageref*{nt:d3}} \\[1pt]
+$h,n$ & Step of a fixed time grid and its integer index. & \hyperref[sec:main]{\S\,\ref*{sec:main}}\enspace\hyperref[nt:d3]{p.\,\pageref*{nt:d3}} \\[1pt]
+$\asymp,\pi$ & Two-sided bounds by positive constant factors and the circle constant. & \hyperref[sec:main]{\S\,\ref*{sec:main}}\enspace\hyperref[nt:d3]{p.\,\pageref*{nt:d3}} \\[1pt]
+$r^2,a^2$ & Squares of radius and normalized drift speed. & \hyperref[sec:main]{\S\,\ref*{sec:main}}\enspace\hyperref[nt:d4]{p.\,\pageref*{nt:d4}} \\[1pt]
+$a,e$ & Speed at unit radius and unit vector along the new first axis. & \hyperref[sec:main]{\S\,\ref*{sec:main}}\enspace\hyperref[nt:d4]{p.\,\pageref*{nt:d4}} \\[1pt]
+$C$ & Finite positive constant allowed to change between bounds. & \hyperref[sec:main]{\S\,\ref*{sec:main}}\enspace\hyperref[nt:d4]{p.\,\pageref*{nt:d4}} \\[1pt]
+$f(t)$ & Expected hole count at radius one without drift. & \hyperref[sec:zero]{\S\,\ref*{sec:zero}}\enspace\hyperref[nt:d5]{p.\,\pageref*{nt:d5}} \\[1pt]
+$V_A(r),|A|,m_t(r)$ & Offset area, planar area of a set and mean offset area without drift. & \hyperref[sec:zero]{\S\,\ref*{sec:zero}}\enspace\hyperref[nt:d6]{p.\,\pageref*{nt:d6}} \\[1pt]
+$s$ & A nearby offset radius in the one-sided limit. & \hyperref[sec:zero]{\S\,\ref*{sec:zero}}\enspace\hyperref[nt:d6]{p.\,\pageref*{nt:d6}} \\[1pt]
+$\sup,\liminf$ & Supremum over the times shown and lower limit as radii decrease. & \hyperref[sec:zero]{\S\,\ref*{sec:zero}}\enspace\hyperref[nt:d6]{p.\,\pageref*{nt:d6}} \\[1pt]
+$V_A'',m_t''$ & Second derivatives in radius, distributional for a fixed set and classical for the mean. & \hyperref[sec:zero]{\S\,\ref*{sec:zero}}\enspace\hyperref[nt:d6]{p.\,\pageref*{nt:d6}} \\[1pt]
+$g'_q,g''_q$ & First and second radius derivatives of the kernel. & \hyperref[sec:zero]{\S\,\ref*{sec:zero}}\enspace\hyperref[nt:d7]{p.\,\pageref*{nt:d7}} \\[1pt]
+$g_q(r),q,\nu,y$ & Kernel, its parameter, integration measure and positive integration variable. & \hyperref[sec:zero]{\S\,\ref*{sec:zero}}\enspace\hyperref[nt:d7]{p.\,\pageref*{nt:d7}} \\[1pt]
+$J_0,Y_0$ & Bessel functions of order zero of the first and second kinds. & \hyperref[sec:zero]{\S\,\ref*{sec:zero}}\enspace\hyperref[nt:d7]{p.\,\pageref*{nt:d7}} \\[1pt]
+$u^2$ & Square of the rescaled parameter. & \hyperref[sec:zero]{\S\,\ref*{sec:zero}}\enspace\hyperref[nt:d7]{p.\,\pageref*{nt:d7}} \\[1pt]
+$u,\exp$ & Rescaled kernel parameter and the exponential function. & \hyperref[sec:zero]{\S\,\ref*{sec:zero}}\enspace\hyperref[nt:d7]{p.\,\pageref*{nt:d7}} \\[1pt]
+$\overline D_{b+2}(z),\overline D_{b+4}(z)$ & Closed inner and outer disks used to count visits. & \hyperref[sec:visits]{\S\,\ref*{sec:visits}}\enspace\hyperref[nt:d8]{p.\,\pageref*{nt:d8}} \\[1pt]
+$D_b(z),\overline D_b(z),b,z$ & Open and closed disks, radius and center of observation. & \hyperref[sec:visits]{\S\,\ref*{sec:visits}}\enspace\hyperref[nt:d8]{p.\,\pageref*{nt:d8}} \\[1pt]
+$N_z(s),s$ & Number of holes with closure inside the disk and observation time. & \hyperref[sec:visits]{\S\,\ref*{sec:visits}}\enspace\hyperref[nt:d8]{p.\,\pageref*{nt:d8}} \\[1pt]
+$Y,Y_s,x$ & Coordinate path, its position at time $s$ and starting point. & \hyperref[sec:visits]{\S\,\ref*{sec:visits}}\enspace\hyperref[nt:d9]{p.\,\pageref*{nt:d9}} \\[1pt]
+$\mathbb P_x^a,\mathbb E_x^a$ & Law and expectation from the stated point at speed $a$. & \hyperref[sec:visits]{\S\,\ref*{sec:visits}}\enspace\hyperref[nt:d9]{p.\,\pageref*{nt:d9}} \\[1pt]
+$\mathbf 1$ & Indicator of the event in the subscript. & \hyperref[sec:visits]{\S\,\ref*{sec:visits}}\enspace\hyperref[nt:d9]{p.\,\pageref*{nt:d9}} \\[1pt]
+$V,W_s$ & Sum charged at exits and count charged at a terminal point inside the outer disk. & \hyperref[sec:visits]{\S\,\ref*{sec:visits}}\enspace\hyperref[nt:d9]{p.\,\pageref*{nt:d9}} \\[1pt]
+$\mathbb P_x^0,\mathbb E_x^0$ & Law and expectation from the same point without drift. & \hyperref[sec:visits]{\S\,\ref*{sec:visits}}\enspace\hyperref[nt:d10]{p.\,\pageref*{nt:d10}} \\[1pt]
+$L_s,\cdot$ & Likelihood of drift relative to zero drift and Euclidean inner product. & \hyperref[sec:visits]{\S\,\ref*{sec:visits}}\enspace\hyperref[nt:d10]{p.\,\pageref*{nt:d10}} \\[1pt]
+$\alpha_{k+1}$ & Next entry after the indexed exit. & \hyperref[sec:visits]{\S\,\ref*{sec:visits}}\enspace\hyperref[nt:d11]{p.\,\pageref*{nt:d11}} \\[1pt]
+$\alpha_k,\sigma_k,k$ & Entry and exit times and their visit index, with missing hits set to infinity. & \hyperref[sec:visits]{\S\,\ref*{sec:visits}}\enspace\hyperref[nt:d11]{p.\,\pageref*{nt:d11}} \\[1pt]
+$\min$ & Smaller of two times. & \hyperref[sec:visits]{\S\,\ref*{sec:visits}}\enspace\hyperref[nt:d12]{p.\,\pageref*{nt:d12}} \\[1pt]
+$I_n,n$ & Unit time interval and its nonnegative integer index. & \hyperref[sec:visits]{\S\,\ref*{sec:visits}}\enspace\hyperref[nt:d12]{p.\,\pageref*{nt:d12}} \\[1pt]
+$p$ & Probability that standard Brownian motion stays within one for one time unit. & \hyperref[sec:visits]{\S\,\ref*{sec:visits}}\enspace\hyperref[nt:d12]{p.\,\pageref*{nt:d12}} \\[1pt]
+$K_{T,1},H_{T,1}$ & Sausage and hole count in the normalized model. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d13]{p.\,\pageref*{nt:d13}} \\[1pt]
+$R,H_T^{R},\operatorname{diam}$ & Diameter cutoff, count of holes up to the cutoff at unit radius and Euclidean diameter. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d13]{p.\,\pageref*{nt:d13}} \\[1pt]
+$U,c(U)$ & Hole and lower left corner of its bounding box. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d13]{p.\,\pageref*{nt:d13}} \\[1pt]
+$F_z(T),dz$ & Local count based on these corners and planar Lebesgue measure. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d13]{p.\,\pageref*{nt:d13}} \\[1pt]
+$\theta,\theta^k,k$ & Shift by one block with recentering, iterated shift and block index. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d14]{p.\,\pageref*{nt:d14}} \\[1pt]
+$\mathbb Z$ & Integers indexing the two-sided blocks. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d14]{p.\,\pageref*{nt:d14}} \\[1pt]
+$\tau_z$ & First nonnegative hit of the closed disk of radius $b+2$. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d15]{p.\,\pageref*{nt:d15}} \\[1pt]
+$A_m(z),m$ & First-block visit with $m$ previous blocks excluded. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d15]{p.\,\pageref*{nt:d15}} \\[1pt]
+$Y_{m,t},t$ & Contribution from this block, with look-back index $m$ and horizon $t$. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d15]{p.\,\pageref*{nt:d15}} \\[1pt]
+$l,\lfloor\cdot\rfloor$ & Number of complete blocks and integer floor. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d16]{p.\,\pageref*{nt:d16}} \\[1pt]
+$Q_T,\circ$ & Last partial contribution and composition with the shift. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d16]{p.\,\pageref*{nt:d16}} \\[1pt]
+$Y_{m,jh}$ & Contribution at a horizon of $j$ blocks. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d17]{p.\,\pageref*{nt:d17}} \\[1pt]
+$Y_\infty$ & Limit contribution with an infinite past and future. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d17]{p.\,\pageref*{nt:d17}} \\[1pt]
+$W_{z,t-\tau_z}$ & Terminal charge at the time left after a hit. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d18]{p.\,\pageref*{nt:d18}} \\[1pt]
+$V_z,W_{z,s}$ & Exit sum and terminal charge for the path restarted at the first hit. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d18]{p.\,\pageref*{nt:d18}} \\[1pt]
+$j,L$ & Positive grid index and lower cutoff in the tail supremum. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d18]{p.\,\pageref*{nt:d18}} \\[1pt]
+$\rho_R$ & Limiting mean number of holes of diameter at most $R$ per unit time. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d19]{p.\,\pageref*{nt:d19}} \\[1pt]
+$D_L,D$ & Supremum of grid errors away from the ends and integrable bound for all grid errors. & \hyperref[sec:blocks]{\S\,\ref*{sec:blocks}}\enspace\hyperref[nt:d20]{p.\,\pageref*{nt:d20}} \\[1pt]
+$P_T$ & Perimeter at unit radius. & \hyperref[sec:limit]{\S\,\ref*{sec:limit}}\enspace\hyperref[nt:d21]{p.\,\pageref*{nt:d21}} \\[1pt]
+$X_T^1$ & First coordinate of the normalized path. & \hyperref[sec:limit]{\S\,\ref*{sec:limit}}\enspace\hyperref[nt:d21]{p.\,\pageref*{nt:d21}} \\[1pt]
+$P_{nh}$ & Perimeter evaluated on the grid. & \hyperref[sec:limit]{\S\,\ref*{sec:limit}}\enspace\hyperref[nt:d22]{p.\,\pageref*{nt:d22}} \\[1pt]
+$\limsup$ & Upper limit along a time grid. & \hyperref[sec:limit]{\S\,\ref*{sec:limit}}\enspace\hyperref[nt:d22]{p.\,\pageref*{nt:d22}} \\[1pt]
+$M_i,i,\lceil\cdot\rceil$ & Maximum displacement in a whole unit block, its nonnegative integer index and integer ceiling. & \hyperref[sec:limit]{\S\,\ref*{sec:limit}}\enspace\hyperref[nt:d22]{p.\,\pageref*{nt:d22}} \\[1pt]
+$\rho_*$ & Increasing limit of the rates for integer diameter cutoffs. & \hyperref[sec:limit]{\S\,\ref*{sec:limit}}\enspace\hyperref[nt:d23]{p.\,\pageref*{nt:d23}} \\[1pt]
+$d_j,\theta_j,j$ & Horizontal level, time of its first hit and nonnegative level index. & \hyperref[sec:limit]{\S\,\ref*{sec:limit}}\enspace\hyperref[nt:d24]{p.\,\pageref*{nt:d24}} \\[1pt]
+$q$ & Probability of following the prescribed polygon within distance one quarter. & \hyperref[sec:limit]{\S\,\ref*{sec:limit}}\enspace\hyperref[nt:d24]{p.\,\pageref*{nt:d24}} \\[1pt]
+$b_*$ & Probability of the future one-dimensional avoidance event. & \hyperref[sec:limit]{\S\,\ref*{sec:limit}}\enspace\hyperref[nt:d24]{p.\,\pageref*{nt:d24}} \\[1pt]
+\end{longtable}
+\endgroup
+
+\end{document}
