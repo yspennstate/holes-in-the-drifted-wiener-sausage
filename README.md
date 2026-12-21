@@ -1,5 +1,7 @@
 # Linear growth of the expected hole count of the drifted Wiener sausage
 
+Zenodo: [10.5281/zenodo.25393739](https://doi.org/10.5281/zenodo.25393739)
+
 **Yitzchak Shmalo** · December 2026 · Research preprint
 
 [Read the paper](main.pdf) · [Theorem 1](main.pdf#page=1) · [LaTeX source](main.tex) · [Table of notation](main.pdf#page=9)
